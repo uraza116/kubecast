@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kubecast"
+version = "0.0.1"
+description = "Forecast a server's CPU and request load minutes ahead, with the full MLOps lifecycle."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Usman Raza" }]
+dependencies = [
+    "pandas==2.2.3",
+    "pyarrow==26.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
