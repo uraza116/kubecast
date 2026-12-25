@@ -1,0 +1,27 @@
+services:
+  # The server whose load we measure
+  demo-app:
+    build: ./demo
+    ports:
+      - "8000:8000"
+
+  # Sends traffic to the demo app
+  loadgen:
+    build: ./demo
+    command: ["python", "loadgen.py"]
+    environment:
+      TARGET_URL: http://demo-app:8000/work
+    depends_on:
+      - demo-app
+
+  # Records the demo app's metrics over time
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+volumes:
+  prometheus-data:
